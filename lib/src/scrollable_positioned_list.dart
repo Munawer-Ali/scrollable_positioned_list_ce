@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Kept for compatibility with Flutter versions before 3.41.
+// ignore_for_file: deprecated_member_use
+
 import 'dart:async';
 import 'dart:math';
 
@@ -58,9 +61,7 @@ class ScrollablePositionedList extends StatefulWidget {
     this.addRepaintBoundaries = true,
     this.minCacheExtent,
     this.clipBehavior = Clip.hardEdge,
-  })  : assert(itemCount != null),
-        assert(itemBuilder != null),
-        itemPositionsNotifier = itemPositionsListener as ItemPositionsNotifier?,
+  })  : itemPositionsNotifier = itemPositionsListener as ItemPositionsNotifier?,
         scrollOffsetNotifier = scrollOffsetListener as ScrollOffsetNotifier?,
         separatorBuilder = null,
         super(key: key);
@@ -89,10 +90,7 @@ class ScrollablePositionedList extends StatefulWidget {
     this.addRepaintBoundaries = true,
     this.minCacheExtent,
     this.clipBehavior = Clip.hardEdge,
-  })  : assert(itemCount != null),
-        assert(itemBuilder != null),
-        assert(separatorBuilder != null),
-        itemPositionsNotifier = itemPositionsListener as ItemPositionsNotifier?,
+  })  : itemPositionsNotifier = itemPositionsListener as ItemPositionsNotifier?,
         scrollOffsetNotifier = scrollOffsetListener as ScrollOffsetNotifier?,
         super(key: key);
 
@@ -139,7 +137,6 @@ class ScrollablePositionedList extends StatefulWidget {
   /// See [ScrollView.reverse].
   final bool reverse;
 
-  /// {@template flutter.widgets.scroll_view.shrinkWrap}
   /// Whether the extent of the scroll view in the [scrollDirection] should be
   /// determined by the contents being viewed.
   ///
@@ -255,7 +252,6 @@ class ItemScrollController {
     Curve curve = Curves.linear,
     List<double> opacityAnimationWeights = const [40, 20, 40],
   }) {
-    assert(_scrollableListState != null);
     assert(opacityAnimationWeights.length == 3);
     assert(duration > Duration.zero);
     return _scrollableListState!._scrollTo(
@@ -292,9 +288,19 @@ class ScrollOffsetController {
     _scrollableListState = scrollableListState;
   }
 
+  /// Whether a [ScrollablePositionedList] is using this controller.
+  bool get isAttached => _scrollableListState != null;
+
+  /// The current scroll offset of the list in pixels.
   double get currentPosition =>
       _scrollableListState!.primary.scrollController.offset;
 
+  /// Jumps to an absolute scroll [offset] in pixels, without animation.
+  void jumpTo(double offset) {
+    _scrollableListState!.primary.scrollController.jumpTo(offset);
+  }
+
+  /// Animates by [offset] pixels relative to the current position.
   Future<void> animateScroll({
     required double offset,
     required Duration duration,
@@ -308,6 +314,7 @@ class ScrollOffsetController {
     );
   }
 
+  /// Animates the list back to the start.
   Future<void> scrollToTop(
       {required Duration duration, Curve curve = Curves.linear}) async {
     await _scrollableListState!.primary.scrollController.animateTo(
@@ -317,6 +324,7 @@ class ScrollOffsetController {
     );
   }
 
+  /// Jumps by [offset] pixels relative to the current position.
   void moveScroll({
     required double offset,
   }) {
@@ -353,7 +361,10 @@ class _ScrollablePositionedListState extends State<ScrollablePositionedList>
   @override
   void initState() {
     super.initState();
-    ItemPosition? initialPosition = PageStorage.of(context)?.readState(context);
+    final storedState = PageStorage.maybeOf(context)?.readState(context);
+    // Another widget may have stored something else under the same key.
+    final ItemPosition? initialPosition =
+        storedState is ItemPosition ? storedState : null;
     primary.target = initialPosition?.index ?? widget.initialScrollIndex;
     primary.alignment =
         initialPosition?.itemLeadingEdge ?? widget.initialAlignment;
@@ -671,7 +682,7 @@ class _ScrollablePositionedListState extends State<ScrollablePositionedList>
         .where((ItemPosition position) =>
             position.itemLeadingEdge < 1 && position.itemTrailingEdge > 0);
     if (itemPositions.isNotEmpty) {
-      PageStorage.of(context)?.writeState(
+      PageStorage.maybeOf(context)?.writeState(
           context,
           itemPositions.reduce((value, element) =>
               value.itemLeadingEdge < element.itemLeadingEdge

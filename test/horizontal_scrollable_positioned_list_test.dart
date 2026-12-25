@@ -4,7 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pedantic/pedantic.dart';
+import 'dart:async';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 const screenHeight = 100.0;
