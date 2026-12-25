@@ -1,3 +1,17 @@
+# 0.4.0
+
+First release as `scrollable_positioned_list_ce`, a maintained fork of `scrollable_positioned_list` 0.3.8+1 (google/flutter.widgets is archived).
+
+* Requires Dart 3.4 / Flutter 3.22.
+* `ScrollOffsetController.jumpTo`, `isAttached`, `currentPosition`, `moveScroll` (#487 by @slawekkrol) and `scrollToTop` (#560 by @GeekTree0101).
+* `clipBehavior` (#482 by @xinoxapps).
+* Fixed null check when items are created/deleted dynamically (#512 by @hwkim1127).
+* Fixed errors caused by state rebuild (#317 by @ioprea).
+* `PageStorage` fixes (#484 by @mx1up, #514).
+* Stop scroll animation on pointer down (#426 by @asjqkkkk).
+* Fixed example app on web (#532 by @gsurrel).
+* Removed `pedantic`, pre null-safety asserts and deprecation warnings.
+
 # 0.3.8+1
 * Migrate tests off deprecated APIs.
 * Bump min Flutter version to 3.1.0.

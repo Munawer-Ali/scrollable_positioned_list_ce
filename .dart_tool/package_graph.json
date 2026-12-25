@@ -1,11 +1,11 @@
 {
   "roots": [
-    "scrollable_positioned_list"
+    "scrollable_positioned_list_ce"
   ],
   "packages": [
     {
-      "name": "scrollable_positioned_list",
-      "version": "0.3.8+1",
+      "name": "scrollable_positioned_list_ce",
+      "version": "0.4.0",
       "dependencies": [
         "collection",
         "flutter"

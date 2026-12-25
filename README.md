@@ -1,8 +1,29 @@
-# scrollable_positioned_list
+# scrollable_positioned_list_ce
 
-A flutter list that allows scrolling to a specific item in the list.
+[![pub package](https://img.shields.io/pub/v/scrollable_positioned_list_ce.svg)](https://pub.dev/packages/scrollable_positioned_list_ce)
 
-Also allows determining what items are currently visible.
+A maintained fork of [scrollable_positioned_list](https://pub.dev/packages/scrollable_positioned_list) from Google's [flutter.widgets](https://github.com/google/flutter.widgets) repository, which has been archived. A Flutter list that can scroll or jump to a specific item index, and tells you which items are visible. Same API as the original.
+
+## Switching from scrollable_positioned_list
+
+```yaml
+dependencies:
+  scrollable_positioned_list_ce: ^0.4.0
+```
+
+```dart
+import 'package:scrollable_positioned_list_ce/scrollable_positioned_list.dart';
+```
+
+## What's new in this fork
+
+- Works on current Flutter without warnings (no `pedantic`, no pre null-safety code)
+- `ScrollOffsetController`: `jumpTo(offset)`, `currentPosition`, `moveScroll`, `scrollToTop`, `isAttached`
+- `clipBehavior` parameter (#482 by @xinoxapps)
+- Fixed a null check error when items are added/removed dynamically (#512 by @hwkim1127)
+- Fixed a crash when `PageStorage` holds state of another type (#514)
+- Fixed errors on state rebuild (#317 by @ioprea), `PageStorage.of` null handling (#484 by @mx1up)
+- Uses `Listener.onPointerDown` instead of a pan gesture to stop scroll animations (#426 by @asjqkkkk)
 
 ## Usage
 
@@ -72,3 +93,21 @@ A full example can be found in the example folder.
 --------------------------------------------------------------------------------
 
 This is not an officially supported Google product.
+
+
+## FAQ
+
+**Is scrollable_positioned_list still maintained?**
+No. Google archived the [flutter.widgets](https://github.com/google/flutter.widgets) repository and the last release is from May 2023. `scrollable_positioned_list_ce` is a maintained fork with the same API.
+
+**How do I scroll to an index in a Flutter ListView?**
+Use `ScrollablePositionedList.builder` with an `ItemScrollController`, then call `itemScrollController.scrollTo(index: 42, duration: ...)` or `jumpTo(index: 42)`.
+
+**How do I know which items are visible?**
+Pass an `ItemPositionsListener` and listen to `itemPositionsListener.itemPositions`.
+
+**How do I jump to a pixel offset?**
+Use `ScrollOffsetController.jumpTo(offset)` (absolute) or `moveScroll(offset: ...)` (relative).
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/scrollable_positioned_list_ce/issues).

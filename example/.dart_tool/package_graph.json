@@ -8,7 +8,7 @@
       "version": "0.0.0",
       "dependencies": [
         "flutter",
-        "scrollable_positioned_list"
+        "scrollable_positioned_list_ce"
       ],
       "devDependencies": [
         "flutter_test"
@@ -33,8 +33,8 @@
       ]
     },
     {
-      "name": "scrollable_positioned_list",
-      "version": "0.3.8+1",
+      "name": "scrollable_positioned_list_ce",
+      "version": "0.4.0",
       "dependencies": [
         "collection",
         "flutter"

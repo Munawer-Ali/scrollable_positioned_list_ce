@@ -158,7 +158,7 @@
       "languageVersion": "3.5"
     },
     {
-      "name": "scrollable_positioned_list",
+      "name": "scrollable_positioned_list_ce",
       "rootUri": "../",
       "packageUri": "lib/",
       "languageVersion": "3.4"
