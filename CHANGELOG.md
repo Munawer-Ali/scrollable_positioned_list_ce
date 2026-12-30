@@ -1,3 +1,7 @@
+# 0.4.1
+
+* Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
+
 # 0.4.0
 
 First release as `scrollable_positioned_list_ce`, a maintained fork of `scrollable_positioned_list` 0.3.8+1 (google/flutter.widgets is archived).
