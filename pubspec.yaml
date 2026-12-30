@@ -1,12 +1,13 @@
 name: scrollable_positioned_list_ce
-version: 0.4.2
+version: 0.4.3
 repository: https://github.com/Munawer-Ali/scrollable_positioned_list_ce
 issue_tracker: https://github.com/Munawer-Ali/scrollable_positioned_list_ce/issues
 topics:
   - listview
   - scroll
   - list
-  - index
+  - scroll-to-index
+  - ui
 description: >-
   Maintained fork of scrollable_positioned_list. A Flutter ListView that can scroll or jump to any item index and report which items are visible.
 
@@ -23,3 +24,7 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   flutter_test:
     sdk: flutter
+
+screenshots:
+  - description: 'ScrollablePositionedList after jumping to item 5,000'
+    path: screenshots/scrollable_positioned_list.png

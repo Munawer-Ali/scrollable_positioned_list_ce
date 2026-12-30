@@ -4,11 +4,13 @@
 
 A maintained fork of [scrollable_positioned_list](https://pub.dev/packages/scrollable_positioned_list) from Google's [flutter.widgets](https://github.com/google/flutter.widgets) repository, which has been archived. A Flutter list that can scroll or jump to a specific item index, and tells you which items are visible. Same API as the original.
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/scrollable_positioned_list_ce/main/screenshots/scrollable_positioned_list.png" width="360" alt="ScrollablePositionedList after jumping to item 5,000" />
+
 ## Switching from scrollable_positioned_list
 
 ```yaml
 dependencies:
-  scrollable_positioned_list_ce: ^0.4.2
+  scrollable_positioned_list_ce: ^0.4.3
 ```
 
 ```dart
