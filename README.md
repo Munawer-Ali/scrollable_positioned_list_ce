@@ -8,7 +8,7 @@ A maintained fork of [scrollable_positioned_list](https://pub.dev/packages/scrol
 
 ```yaml
 dependencies:
-  scrollable_positioned_list_ce: ^0.4.0
+  scrollable_positioned_list_ce: ^0.4.2
 ```
 
 ```dart
